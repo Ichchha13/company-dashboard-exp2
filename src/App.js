@@ -1,24 +1,37 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import { ThemeProvider, CssBaseline } from "@mui/material";
+
+import Navbar from "./components/Navbar";
+import LandingSection from "./layouts/LandingSection";
+import DashboardSection from "./layouts/DashboardSection";
+import AdminSection from "./layouts/AdminSection";
+
+import { lightTheme, darkTheme } from "./theme/theme";
 
 function App() {
+  const [currentPage, setCurrentPage] = useState("intro");
+  const [darkMode, setDarkMode] = useState(false);
+
+  const toggleTheme = () => setDarkMode(!darkMode);
+
+  const renderPage = () => {
+    if (currentPage === "intro") return <LandingSection />;
+    if (currentPage === "dashboard") return <DashboardSection />;
+    if (currentPage === "admin") return <AdminSection />;
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
+      <CssBaseline />
+
+      <Navbar
+        setCurrentPage={setCurrentPage}
+        darkMode={darkMode}
+        toggleTheme={toggleTheme}
+      />
+
+      {renderPage()}
+    </ThemeProvider>
   );
 }
 
